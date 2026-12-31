@@ -1,0 +1,16 @@
+name: Build RD-80
+on: [push, workflow_dispatch]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: cmake -B build -A x64 -DRD80_COPY_AFTER_BUILD=OFF
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RetroDelayRD80-Windows
+          path: build/RetroDelayRD80_artefacts/Release/
